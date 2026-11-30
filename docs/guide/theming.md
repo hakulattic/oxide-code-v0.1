@@ -29,7 +29,7 @@ Both keys are optional. The default is `mocha` (Catppuccin Mocha) with no overri
 | `latte`     | Catppuccin | Light                 |
 | `material`  | Material   | Dark M2 baseline      |
 
-Each ships as a TOML file [in the source tree](https://github.com/hakulab/oxide-code/tree/main/crates/ox-tui/themes), useful as a starting point for custom themes.
+Each ships as a TOML file [in the source tree](https://github.com/hakulattic/oxide-code-v0.1/tree/main/crates/ox-tui/themes), useful as a starting point for custom themes.
 
 ## Custom Theme Files
 

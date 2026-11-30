@@ -62,7 +62,7 @@ tar -xzf oxide-code-aarch64-apple-darwin.tar.gz
 Requires [Rust](https://www.rust-lang.org/tools/install) 1.96 or later.
 
 ```bash
-cargo install --git https://github.com/hakulab/oxide-code --locked
+cargo install --git https://github.com/hakulattic/oxide-code-v0.1 --locked
 ```
 
 Builds `main` into `~/.cargo/bin`. Pass `--tag vX.Y.Z` to pin a release.
@@ -72,15 +72,15 @@ Builds `main` into `~/.cargo/bin`. Pass `--tag vX.Y.Z` to pin a release.
 The flake's packages are cached on the `hakula` Cachix cache and build from source when unavailable:
 
 ```bash
-nix run github:hakulab/oxide-code                     # One-shot
-nix profile install github:hakulab/oxide-code         # Install to user profile
-nix profile install github:hakulab/oxide-code/vX.Y.Z  # Install a specific release
+nix run github:hakulattic/oxide-code-v0.1                     # One-shot
+nix profile install github:hakulattic/oxide-code-v0.1         # Install to user profile
+nix profile install github:hakulattic/oxide-code-v0.1/vX.Y.Z  # Install a specific release
 ```
 
 Or as a flake input:
 
 ```nix
-inputs.oxide-code.url = "github:hakulab/oxide-code";
+inputs.oxide-code.url = "github:hakulattic/oxide-code-v0.1";
 # Outputs: packages.${system}.{default, oxide-code}, overlays.default, homeModules.default
 ```
 
@@ -92,7 +92,7 @@ The Home Manager module installs `ox` and generates its config from Nix options.
 
 ```nix
 inputs.oxide-code = {
-  url = "github:hakulab/oxide-code";
+  url = "github:hakulattic/oxide-code-v0.1";
   inputs = {
     devkit.inputs.git-hooks-nix.follows = "git-hooks-nix";
     home-manager.follows = "home-manager";
@@ -152,7 +152,7 @@ ox --version
 | ---------------------------- | ----------------------------------------------------------------------------------------------------- |
 | Prebuilt binary              | Re-run the download commands with `VERSION` set to the new tag                                        |
 | Homebrew                     | `brew upgrade hakulab/tap/oxide-code`                                                                 |
-| Cargo, from `main`           | `cargo install --git https://github.com/hakulab/oxide-code --locked --force`                          |
+| Cargo, from `main`           | `cargo install --git https://github.com/hakulattic/oxide-code-v0.1 --locked --force`                  |
 | Cargo, pinned to a tag       | The same command with `--tag` set to the new tag                                                      |
 | Nix profile, from `main`     | `nix profile upgrade oxide-code`                                                                      |
 | Nix profile, pinned to a tag | `nix profile remove oxide-code`, then install the new tag's ref                                       |
